@@ -1,0 +1,30 @@
+services:
+  mariadb:
+    image: mariadb:11.8
+    container_name: wha-ecommerce-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: Admin_1jj395qu
+      MARIADB_DATABASE: ecommerce
+      MARIADB_USER: app_user
+      MARIADB_PASSWORD: Admin_1jj395qu
+      TZ: Asia/Bangkok
+    ports:
+      - "3306:3306"
+    volumes:
+      - nt_mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --max_connections=100
+      --wait_timeout=30
+
+volumes:
+  nt_mariadb_data:
+    driver: local
