@@ -8,5 +8,17 @@
       "git commit *":"ask",
       "rm *": "ask"
     }
+  },
+    "mcp": {
+      "next-devtools-mcp": {
+        "type": "local",
+        "command": ["npx", "-y", "next-devtools-mcp@latest"],
+        "enabled": true
+      },
+      "mongodb-mcp-sse": {
+        "type": "remote",
+        "url": "http://localhost:7777/sse",
+        "enabled": true
+      }
   }
 }
