@@ -2,38 +2,15 @@
 
 import * as React from "react"
 import { Control, Controller, FieldValues, FieldPath } from "react-hook-form"
-import {
-  ZodError,
-} from "zod"
 import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/label"
 
 const Form = ({
+  className,
   children,
   ...props
 }: React.ComponentProps<"div">) => {
-  const {
-    handleSubmit,
-    setValue,
-    setValues,
-    getValues,
-    reset,
-    resetField,
-    resetDefaultValues,
-    clearErrors,
-    setError,
-    setFocus,
-    getFieldState,
-    formState,
-    subscribe,
-    trigger,
-    register,
-    watch,
-    unregister,
-    ...rest
-  } = props as any;
-
-  return <div {...rest}>{children}</div>
+  return <div className={className} {...props}>{children}</div>
 }
 
 const FormItem = React.forwardRef<
@@ -68,8 +45,8 @@ const FormLabel = React.forwardRef<
 FormLabel.displayName = "FormLabel"
 
 const FormControl = React.forwardRef<
-  any,
-  React.HTMLAttributes<any>
+  HTMLDivElement,
+  React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => {
   return (
     <div
@@ -95,25 +72,16 @@ const FormMessage = React.forwardRef<
 })
 FormMessage.displayName = "FormMessage"
 
-const FormField = <TFieldValues extends FieldValues>({
-  control,
-  name,
-  render,
-}: {
+const FormField = <TFieldValues extends FieldValues>(props: {
   control: Control<TFieldValues>
   name: FieldPath<TFieldValues>
-  render: (field: any) => any
+  render: (field: import("react-hook-form").ControllerRenderProps<TFieldValues>, fieldState: import("react-hook-form").ControllerFieldState) => React.ReactElement
 }) => {
   return (
     <Controller
-      control={control}
-      name={name}
-      render={({ fieldState, field }) => {
-        return render({
-          field,
-          fieldState,
-        })
-      }}
+      control={props.control}
+      name={props.name}
+      render={({ field, fieldState }) => props.render(field, fieldState)}
     />
   )
 }

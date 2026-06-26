@@ -6,8 +6,6 @@ const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY) 
   : null;
 
-type ApiResponse<T> = { success: true; data: T } | { success: false; error: string };
-
 export async function POST(req: Request): Promise<Response> {
   try {
     const body = await req.json();
@@ -48,7 +46,7 @@ export async function POST(req: Request): Promise<Response> {
       success: true, 
       data: { id: data.id } 
     });
-  } catch (err) {
+  } catch {
     return NextResponse.json({ 
       success: false, 
       error: 'Internal server error' 
