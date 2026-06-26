@@ -18,7 +18,7 @@ function Form() {
 
   useEffect(() => {
     if (submitted) {
-      post('/api/register')
+      post('/api/signup')
       showToast('Registered', theme)
     }
   }, [submitted, theme])
@@ -34,7 +34,7 @@ function Form() {
   const theme = useContext(ThemeContext)
 
   function handleSubmit() {
-    post('/api/register')
+    post('/api/signup')
     showToast('Registered', theme)
   }
 

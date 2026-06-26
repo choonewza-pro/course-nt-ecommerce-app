@@ -23,7 +23,7 @@ Component นี้:
 - `onSubmit`: `authClient.signIn.email()` → `onSuccess`: `alert()` + `router.replace('/')`
 - `onError`: `alert(JSON.stringify(ctx.error))`
 - ยังไม่มี loading state ขณะ submit
-- ลิงก์ "สมัครสมาชิก" ชี้ไปที่ `/register` แต่ signup route จริงคือ `/signup`
+- ลิงก์ "สมัครสมาชิก" ชี้ไปที่ `/signup` แต่ signup route จริงคือ `/signup`
 
 ---
 
