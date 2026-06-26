@@ -21,20 +21,21 @@ export const useCartStore = create<CartStore>()(
   persist(
     (set, get) => ({
       items: [],
-      addItem: (item) => {
-        const existing = get().items.find((i) => i.productId === item.productId)
-        if (existing) {
-          set({
-            items: get().items.map((i) =>
-              i.productId === item.productId
-                ? { ...i, qty: i.qty + item.qty }
-                : i
-            ),
-          })
-        } else {
-          set({ items: [...get().items, item] })
-        }
-      },
+       addItem: (item) => {
+         const items = get().items;
+         const existing = items.find((i) => i.productId === item.productId);
+         if (existing) {
+           set({
+             items: items.map((i) =>
+               i.productId === item.productId
+                 ? { ...i, qty: i.qty + item.qty }
+                 : i
+             ),
+           });
+         } else {
+           set({ items: [...items, item] });
+         }
+       },
       removeItem: (productId) =>
         set({
           items: get().items.filter((i) => i.productId !== productId),
