@@ -89,7 +89,7 @@ export default function ContactForm() {
         <FormField
           control={form.control}
           name="name"
-          render={({ field }) => (
+          render={(field) => (
             <FormItem className="space-y-2">
               <FormLabel className="text-lg font-semibold font-['Fredoka']">ชื่อของคุณ</FormLabel>
               <FormControl>
@@ -106,7 +106,7 @@ export default function ContactForm() {
         <FormField
           control={form.control}
           name="email"
-          render={({ field }) => (
+          render={(field) => (
             <FormItem className="space-y-2">
               <FormLabel className="text-lg font-semibold font-['Fredoka']">Email</FormLabel>
               <FormControl>
@@ -124,7 +124,7 @@ export default function ContactForm() {
         <FormField
           control={form.control}
           name="message"
-          render={({ field }) => (
+          render={(field) => (
             <FormItem className="space-y-2">
               <FormLabel className="text-lg font-semibold font-['Fredoka']">ข้อความ</FormLabel>
               <FormControl>

@@ -17,8 +17,8 @@ export default function AboutPage() {
         <ApiVersion />
       </Suspense>     
       <hr />
-      <Link href="/" className="underline">
-        Home Page
+      <Link href="/" className="underline text-red-500">
+        Home Page (test push)
       </Link>
     </main>
   );
